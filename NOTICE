@@ -1,0 +1,16 @@
+OpenWrt SideStore Loopback
+Licensed under the Apache License, Version 2.0.
+
+Acknowledgment
+
+The stateless IPv4 address-swap approach was inspired by
+taney/luci-app-sidestore-loopback:
+https://github.com/taney/luci-app-sidestore-loopback
+
+That project is distributed under the Apache License, Version 2.0.
+This project adapts the design to nftables netdev ingress on Linux bridge
+member interfaces, with its own rule generator, UCI settings, installer,
+uninstaller, and hotplug integration.
+
+AltStore, SideStore, LocalDevVPN, OpenWrt and QSDK are names of their
+respective projects or products, used here to describe interoperability.

@@ -1,0 +1,14 @@
+#!/bin/sh
+# SPDX-License-Identifier: Apache-2.0
+# Newly created WLAN interfaces may join the bridge after the net add event.
+
+[ "$ACTION" = add ] || exit 0
+[ -n "$DEVICENAME" ] || exit 0
+
+(
+    sleep 3
+    if [ -x /usr/libexec/sidestore-ingress ]; then
+        /usr/libexec/sidestore-ingress refresh-member "$DEVICENAME" 2>&1 |
+            logger -t sidestore-ingress
+    fi
+) </dev/null >/dev/null 2>&1 &

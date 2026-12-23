@@ -1,0 +1,14 @@
+#!/bin/sh
+# SPDX-License-Identifier: Apache-2.0
+# Recalculate connected subnets and ports when the configured bridge changes.
+
+case "$ACTION" in
+    ifup|ifupdate) ;;
+    *) exit 0 ;;
+esac
+[ -n "$DEVICE" ] || exit 0
+
+if [ -x /usr/libexec/sidestore-ingress ]; then
+    /usr/libexec/sidestore-ingress refresh-bridge "$DEVICE" 2>&1 |
+        logger -t sidestore-ingress
+fi
