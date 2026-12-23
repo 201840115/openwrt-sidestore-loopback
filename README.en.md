@@ -57,7 +57,7 @@ The stateless address exchange is inspired by [taney/luci-app-sidestore-loopback
 | Feature | Upstream project | This project |
 | --- | --- | --- |
 | Hook | IP prerouting, priority -350 | netdev ingress, priority -500 |
-| Interfaces | Configured logical interfaces such as br-lan and wg0 | Discovered Linux bridge member ports |
+| QSDK Compatibility | No or limited | Yes |
 | Focus | OpenWrt 25.12+ LuCI application | fw4 and the verified QSDK 5.4 bridge problem |
 | Configuration | LuCI GUI | UCI and shell |
 | Distribution | Upstream APK package | Standalone shell installer |
