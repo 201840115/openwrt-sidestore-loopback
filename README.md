@@ -64,7 +64,7 @@ table netdev sidestore_ingress {
 | 项目 | taney/luci-app-sidestore-loopback | 本项目 |
 | --- | --- | --- |
 | nftables 入口 | IP prerouting，priority -350 | netdev ingress，priority -500 |
-| 匹配接口 | 指定逻辑接口，如 br-lan、wg0 | 动态获取 Linux LAN 网桥成员接口 |
+| QSDK 兼容性 | 否或受限 | 是 |
 | 原理 | 无状态源/目标 IPv4 地址交换 | 同样的地址交换，提前至网桥处理前 |
 | 主要目标 | OpenWrt 25.12+ LuCI 应用 | fw4 固件，重点适配已验证的 QSDK 5.4 桥接问题 |
 | 配置 | LuCI 图形界面 | UCI / Shell |
